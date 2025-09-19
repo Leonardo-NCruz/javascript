@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Par ou Ímpar</title>
+</head>
+<body>
+    <h1>Quer saber se um número é par ou ímpar? Vamos te ajudar nisso! </h1>
+    <input type="number" name="numero" id="txtnum" placeholder="Digite um número">
+    <button id="verificar" onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+
+    <script>
+        function verificar() {
+            let numero = Number(document.getElementById('txtnum').value);
+            let resultado = document.getElementById('resultado');
+
+            if (numero % 2 === 0) {
+                resultado.innerHTML = `<p>O número ${numero} é PAR!</p>`
+            } else {
+                resultado.innerHTML = `<p>O número ${numero} é ÍMPAR!</p>`
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Simples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input {
+      padding: 8px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Calculadora Simples</h1>
+  <p>Digite dois números e escolha uma operação:</p>
+
+  <input type="number" id="num1" placeholder="Número 1">
+  <input type="number" id="num2" placeholder="Número 2">
+  <br>
+
+  <button onclick="calcular('soma')">Somar</button>
+  <button onclick="calcular('subtrair')">Subtrair</button>
+  <button onclick="calcular('multiplicar')">Multiplicar</button>
+  <button onclick="calcular('dividir')">Dividir</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function calcular(operacao) {
+      let n1 = Number(document.getElementById("num1").value);
+      let n2 = Number(document.getElementById("num2").value);
+      let resultado = document.getElementById("resultado");
+      let res;
+
+      if (isNaN(n1) || isNaN(n2)) {
+        resultado.textContent = "Por favor, digite dois números válidos.";
+        return;
+      }
+
+      switch (operacao) {
+        case 'soma':
+          res = n1 + n2;
+          resultado.textContent = `Resultado da soma: ${res}`;
+          break;
+        case 'subtrair':
+          res = n1 - n2;
+          resultado.textContent = `Resultado da subtração: ${res}`;
+          break;
+        case 'multiplicar':
+          res = n1 * n2;
+          resultado.textContent = `Resultado da multiplicação: ${res}`;
+          break;
+        case 'dividir':
+          if (n2 === 0) {
+            resultado.textContent = "Não é possível dividir por zero.";
+          } else {
+            res = n1 / n2;
+            resultado.textContent = `Resultado da divisão: ${res}`;
+          }
+          break;
+        default:
+          resultado.textContent = "Operação inválida.";
+      }
+    }
+  </script>
+
+</body>
+</html>

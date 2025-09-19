@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somador Simples</title>
+</head>
+<body>
+    <h1>Calculadora Simples</h1>
+    <p>Escreva dois números para realizarmos uma operação matemática:</p>
+    <input type="number" name="numero" id="txtn" placeholder="Digite um número"> +
+    <input type="number" name="numeros" id="txtnum" placeholder="Digite um número">
+    <input type="button" value="Calcular" onclick="calcular()">
+    <div id="resultado"></div>
+
+    <script>
+        function calcular() {
+            var numero = document.getElementById('txtn')
+            var numerodois = document.getElementById('txtnum')
+            var res = document.getElementById('resultado')
+
+            var a = Number(numero.value)
+            var b = Number(numerodois.value)
+            var c = a + b
+            res.innerHTML = `<p> O resultado da soma é ${c}</p>`
+        }
+    </script>
+</body>
+</html>

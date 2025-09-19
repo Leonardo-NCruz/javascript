@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Idade</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Verificador de Idade</h1>
+
+  <p>Digite seu nome e ano de nascimento:</p>
+
+  <input type="text" id="nome" placeholder="Seu nome">
+  <br>
+  <input type="number" id="ano" placeholder="Ano de nascimento">
+  <br>
+  <button onclick="verificarIdade()">Verificar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function verificarIdade() {
+      const nome = document.getElementById("nome").value.trim();
+      const anoNascimento = Number(document.getElementById("ano").value);
+      const resultado = document.getElementById("resultado");
+      const anoAtual = new Date().getFullYear();
+
+      // Validação simples
+      if (nome === "" || isNaN(anoNascimento) || anoNascimento > anoAtual || anoNascimento < 1900) {
+        resultado.textContent = "Por favor, preencha os campos corretamente.";
+        return;
+      }
+
+      const idade = anoAtual - anoNascimento;
+
+      let status = "";
+      if (idade < 18) {
+        status = "menor de idade";
+      } else {
+        status = "maior de idade";
+      }
+
+      resultado.textContent = `${nome} tem ${idade} anos e é ${status}.`;
+    }
+  </script>
+
+</body>
+</html>

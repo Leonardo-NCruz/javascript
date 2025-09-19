@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dobro de um Número</title>
+</head>
+<body>
+  <h1>Calculadora de Dobro</h1>
+  <input type="number" id="numero" placeholder="Digite um número">
+  <button onclick="calcularDobro()">Calcular Dobro</button>
+  <p id="resultado"></p>
+
+  <script>
+    function calcularDobro() {
+        var numero = Number(document.getElementById('numero').value)
+        var res = document.getElementById('resultado')
+        var a = numero * 2
+        res.innerHTML = `O dobro de ${numero} é igual a ${a}!`
+    }
+  </script>
+</body>
+</html>
